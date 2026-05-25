@@ -1,0 +1,29 @@
+services:
+  postgres:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: BD_zemlya
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: roaming_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: kiril
+
+    ports:
+      - "5434:5432"
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d roaming_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:
+    driver: local
